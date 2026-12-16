@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Prototype 1: Summit | TopCount</title><link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{--night:#101a38;--deep:#1b2c5e;--snow:#f4f2f6;--dawn:#e2a273;--rose:#b98aa2;--pad:clamp(20px,4.4vw,72px);--ease:cubic-bezier(.2,.75,.2,1)}
+body{font:500 17px/1.5 "Red Hat Display",sans-serif;color:var(--night);background:var(--snow)}a{color:inherit;text-decoration:none}ul,ol{list-style:none;padding:0}button,input{font:inherit;color:inherit;border:0;background:none}button{cursor:pointer}:focus-visible{outline:2px solid var(--dawn);outline-offset:4px;border-radius:6px}
+h1,h2{font-weight:600;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+/* the film */
+.hero{position:relative;height:100svh;min-height:660px;overflow:hidden;color:#fff;background:#31508f}
+.film{position:absolute;inset:0}.film video,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 40%}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(13 24 62/.5),transparent 26%),linear-gradient(90deg,rgb(16 26 66/.5),transparent 52%),linear-gradient(transparent 74%,rgb(30 22 48/.55))}
+.top{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:34px;height:84px;padding:0 var(--pad);font-size:15.5px;font-weight:600}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:20px;font-weight:700;letter-spacing:-.03em}.brand svg{width:27px;height:27px}
+.top a:not(.brand){display:flex;align-items:center;min-height:44px;opacity:.86;transition:opacity .2s}.top a:hover{opacity:1}
+.say{position:absolute;z-index:3;left:var(--pad);top:clamp(124px,19vh,210px);width:min(600px,calc(100% - 2*var(--pad)))}
+.say h1{font-size:clamp(44px,5.9vw,92px)}.say>p{margin:22px 0 30px;max-width:40ch;font-size:19px;color:rgb(255 255 255/.88)}
+.search{position:relative;max-width:500px}.search label{display:flex;align-items:center;gap:14px;height:62px;padding:0 22px;border-radius:18px;background:rgb(255 255 255/.16);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 0 0 1px rgb(255 255 255/.28);transition:background .3s}
+.search label:focus-within{background:rgb(255 255 255/.26)}.search input{flex:1;min-width:0;height:100%;font-size:18px;outline:0}.search input::placeholder{color:rgb(255 255 255/.86)}
+.results{position:absolute;inset:calc(100% + 8px) 0 auto;display:none;padding:8px;border-radius:20px;color:var(--night);background:rgb(255 255 255/.94);backdrop-filter:blur(24px);box-shadow:0 30px 70px rgb(10 14 40/.4)}[data-open="true"] .results{display:block}
+.results a{display:flex;align-items:center;gap:14px;min-height:56px;padding:7px 12px;border-radius:13px}.results a:hover,.results [data-on="true"]{background:#e9e7f1}.results img{width:36px;height:36px;border-radius:9px;object-fit:cover}.results b,.results small{display:block;line-height:1.3}.results small{font-size:14px;color:#5a6078}.results p{padding:14px}
+/* the mountain is the chart */
+.pin{position:absolute;z-index:2;display:flex;align-items:center;opacity:0;animation:pin .9s var(--ease) calc(var(--n)*160ms + .5s) forwards}
+.pin::before{content:"";flex:none;width:var(--line);height:1px;background:linear-gradient(90deg,#fff,rgb(255 255 255/.55))}.pin::after{content:"";position:absolute;left:-4px;top:calc(50% - 4px);width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgb(255 255 255/.25)}
+@keyframes pin{from{opacity:0;clip-path:inset(-20px 100% -20px -12px)}to{opacity:1;clip-path:inset(-20px -20px -20px -12px)}}
+.pin a{display:flex;align-items:center;gap:13px;padding:0 0 0 14px;text-shadow:0 1px 14px rgb(20 20 50/.55)}.pin img{width:calc(58px - var(--n)*8px);height:calc(58px - var(--n)*8px);border-radius:24%;box-shadow:0 10px 24px rgb(10 12 40/.4);transition:transform .5s var(--ease)}.pin a:hover img{transform:rotate(-9deg)}
+.pin b{display:block;font-size:calc(25px - var(--n)*3px);font-weight:700;letter-spacing:-.03em;line-height:1.1}.pin small{font-size:15px;opacity:.9}
+.jobs{position:absolute;z-index:4;inset:auto 0 0;display:flex;gap:30px;padding:0 var(--pad) 22px;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 88%,transparent)}
+.jobs button{flex:none;min-height:54px;font-size:16px;font-weight:600;color:rgb(255 255 255/.8);border-top:2px solid rgb(255 255 255/.28);padding:0 2px;transition:color .3s,border-color .3s}.jobs button:hover{color:#fff}.jobs [aria-pressed="true"]{color:#fff;border-color:#fff}
+/* every climb */
+main section{padding:clamp(76px,10vw,150px) var(--pad)}
+h2{font-size:clamp(38px,5vw,76px)}.lead{margin-top:18px;max-width:52ch;font-size:19px;color:#4d5470}
+.climbs{columns:2;column-gap:clamp(36px,6vw,100px);margin-top:clamp(36px,5vw,70px)}
+.climbs a{display:flex;align-items:center;gap:18px;min-height:78px;break-inside:avoid;border-bottom:1px solid #d7d3df;transition:padding .45s var(--ease)}.climbs li{break-inside:avoid}
+.climbs b{flex:1;font-size:clamp(20px,1.9vw,27px);font-weight:600;letter-spacing:-.03em}.climbs small{font-size:15px;color:#5a6078}.climbs span{display:flex}.climbs img{width:38px;height:38px;border-radius:24%;margin-left:-8px;box-shadow:0 0 0 2px var(--snow);transition:margin .45s var(--ease)}
+.climbs a:hover{padding-left:14px}.climbs a:hover img{margin-left:5px}
+/* world */
+.world{color:#fff;background:linear-gradient(#22376f,#6a6396 62%,#c48f86);padding-right:0!important}.world .lead{color:rgb(255 255 255/.86)}
+.faces{display:flex;gap:18px;margin-top:clamp(36px,4vw,60px);padding-right:var(--pad);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:0;scrollbar-width:none}
+.faces li{flex:0 0 clamp(250px,23vw,350px);scroll-snap-align:start}.faces li:nth-child(even){margin-top:56px}
+.faces a{display:block}.faces i{display:block;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#1d2d5c}.faces img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1s var(--ease)}.faces a:hover img{transform:scale(1.04)}
+.faces small{display:block;margin-top:18px;font-size:16px;color:rgb(255 255 255/.88)}.faces b{display:block;margin-top:3px;font-size:27px;font-weight:700;letter-spacing:-.035em;line-height:1.1}.faces em{font-style:normal;font-weight:600}
+/* height profile */
+.profile{position:relative;margin-top:60px}.profile svg{display:block;width:100%;height:clamp(220px,26vw,380px);overflow:visible}.profile ol{display:grid;grid-template-columns:40fr 35fr 15fr 10fr;margin-top:22px}.profile li{padding-right:14px}.profile b{display:block;font-size:clamp(34px,4.6vw,68px);font-weight:600;letter-spacing:-.05em;line-height:1}.profile small{font-size:16px;color:#4d5470}
+.profile path.l{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease)}.profile .f{opacity:0;transition:opacity 1.4s .7s}.in .l{stroke-dashoffset:0!important}.in .f{opacity:1!important}
+footer{position:relative;display:grid;align-content:end;min-height:78svh;padding:0 var(--pad) 46px;color:#fff;overflow:hidden;background:#31508f}footer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scaleX(-1)}footer::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(var(--snow),transparent 34%),linear-gradient(transparent 50%,rgb(24 16 44/.72))}footer>div{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:28px}footer h2{max-width:11ch}footer nav{display:flex;flex-wrap:wrap;gap:6px 28px;font-weight:600;padding-right:150px}footer nav a{display:flex;align-items:center;min-height:44px}
+@media(max-width:1080px){.top a.x{display:none}}
+@media(max-width:760px){.top{height:70px}.top a:not(.brand):not(:last-child){display:none}.say{top:92px}.say h1{font-size:43px}.say>p{margin:14px 0 20px;font-size:17px}.search label{height:56px}.film::after{background:linear-gradient(rgb(16 28 70/.66),rgb(16 28 70/.2) 52%,transparent 60%,rgb(30 22 48/.6))}.film video,.film img{object-position:var(--fx,72%) 50%}
+ .pin::before{display:none}.pin::after{display:none}.pin{left:var(--pad)!important;top:auto!important;bottom:calc(98px + (2 - var(--n))*62px);transform:none!important}.pin a{padding:0}.pin img{width:46px;height:46px}.pin b{font-size:19px}.jobs{gap:22px;padding-bottom:14px;padding-right:150px}
+ .climbs{columns:1}.climbs a{min-height:70px}.faces li{flex-basis:74%}.profile ol{grid-template-columns:1fr 1fr;gap:24px}footer nav{padding-right:0;padding-bottom:50px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style></head><body>
+<header class="hero"><div class="film"><img src="img/summit.webp" alt=""><video src="img/summit.mp4" poster="img/summit.webp" autoplay muted loop playsinline aria-hidden="true"></video></div>
+<nav class="top" aria-label="Main"><a class="brand" href="/prototypes/summit.html" id="brand"></a><a href="#climbs">Best tools</a><a class="x" href="/alternatives">Alternatives</a><a class="x" href="/compare">Compare</a><a class="x" href="/free">Free apps</a><a href="#world">World rankings</a></nav>
+<div class="say"><h1>Only one can be at the top.</h1><p>We score the world’s apps on real ratings and real use. This is who’s winning today.</p><div class="search"><label><span id="glass"></span><input type="text" aria-label="Search" placeholder="What do you want to do?" autocomplete="off"></label><div class="results"></div></div></div>
+<div id="pins"></div><div class="jobs" role="group" aria-label="Choose a category"></div></header>
+<main><section id="climbs"><h2 data-in>31 mountains.<br>One leader on each.</h2><ul class="climbs"></ul></section>
+<section class="world" id="world"><h2>On top of the world</h2><p class="lead">The questions everyone asks, with today’s answer.</p><ul class="faces"></ul></section>
+<section><h2>How you reach the top</h2><p class="lead">Every score adds up to 100. Nobody can pay for a place.</p><div class="profile" data-in><svg viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#e2a273"/><stop offset=".55" stop-color="#b98aa2" stop-opacity=".6"/><stop offset="1" stop-color="#b98aa2" stop-opacity="0"/></linearGradient></defs><path class="f" fill="url(#g)"/><path class="l" fill="none" stroke="#101a38" stroke-width="2.5" pathLength="1" vector-effect="non-scaling-stroke"/></svg><ol><li><b>40</b><small>Store ratings</small></li><li><b>35</b><small>How many use it</small></li><li><b>15</b><small>Price</small></li><li><b>10</b><small>Devices</small></li></ol></div></section></main>
+<footer><img src="img/summit.webp" alt="" loading="lazy"><div><h2>See who’s on top.</h2><nav aria-label="Footer"><a href="/best">All categories</a><a href="/rankings">World rankings</a><a href="/how-we-rank">How we rank</a></nav></div></footer>
+<script src="lib/data.js"></script><script src="lib/shared.js"></script><script>
+$('#brand').innerHTML=LOGO+'TopCount';$('#glass').innerHTML=FIND;wireSearch($('.search'));
+const SHOW=['ai-assistants','note-taking','web-browsers','messaging','password-managers','music-streaming','coding','maps','fitness','cloud-storage','screen-recording','to-do-and-productivity'].filter(job);
+// Points on the film, as a share of its width and height: summit, then down the right ridge.
+const SPOT=[[.7045,.238],[.777,.437],[.815,.615]],FW=16,FH=9;let now=SHOW[0],timer;
+function place(){const b=$('.film').getBoundingClientRect(),k=Math.max(b.width/FW,b.height/FH),w=FW*k,h=FH*k,fx=innerWidth<=760?.72:Math.min(.5+Math.max(0,(w-b.width)/w)*.6,.85),fy=innerWidth<=760?.5:.4;$('.film').style.setProperty('--fx',fx*100+'%');
+ $$('.pin').forEach((p,i)=>{const x=(b.width-w)*fx+w*SPOT[i][0],y=(b.height-h)*fy+h*SPOT[i][1];p.style.cssText+=`;left:${x}px;top:${y}px;transform:translateY(-50%);--line:${Math.max(26,Math.min(90-i*28,b.width-x-230))}px`;});}
+function show(slug){now=slug;$('#pins').innerHTML=job(slug).tools.slice(0,3).map((t,i)=>`<div class="pin" style="--n:${i}"><a href="${t.path}"><img src="${t.logo}" alt=""><span><b>${esc(t.name)}</b><small>${t.score} out of 100</small></span></a></div>`).join('');place();$$('.jobs button').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.job===slug));}
+$('.jobs').innerHTML=SHOW.map((s)=>`<button data-job="${s}">${job(s).title}</button>`).join('');
+$('.jobs').onclick=(e)=>{const b=e.target.closest('button');if(b){clearInterval(timer);show(b.dataset.job);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}};
+show(now);addEventListener('resize',place);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>{if(!document.hidden&&scrollY<200&&!$('.hero:hover .pin:hover'))show(SHOW[(SHOW.indexOf(now)+1)%SHOW.length]);},6500);
+$('.climbs').innerHTML=D.jobs.map((j)=>`<li><a href="/best/${j.slug}"><b>${j.title}</b><small>${esc(j.tools[0].name)}</small><span>${j.tools.slice(0,3).map((t)=>`<img src="${t.logo}" alt="" loading="lazy">`).join('')}</span></a></li>`).join('');
+$('.faces').innerHTML=D.asked.filter((a)=>a.image&&a.slug!=='netflix-shows').slice(0,9).map((a)=>`<li><a href="/${a.slug}"><i><img src="${a.image}" alt="" loading="lazy" referrerpolicy="no-referrer"></i><small>${esc(a.question)}</small><b>${esc(a.name)}</b><em>${a.display}</em></a></li>`).join('');
+{let pts=[],seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let x=0;x<=1200;x+=9){const u=x/1200,h=u<.4?.34+.66*(u/.4)**1.5:u<.75?1-.45*((u-.4)/.35)**.8:u<.9?.55-.25*((u-.75)/.15):.3-.18*((u-.9)/.1);pts.push([x,312-h*292+(r()-.5)*26*(1-Math.abs(u-.4)*.6)*(Math.abs(x-480)<5?0:1)]);}const l='M'+pts.map((p)=>p.map((n)=>n.toFixed(1)).join(' ')).join('L');$('.profile .l').setAttribute('d',l);$('.profile .f').setAttribute('d',l+'L1200 320L0 320Z');}
+reveal();
+</script></body></html>
