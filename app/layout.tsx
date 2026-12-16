@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
 import Link from "next/link";
+import { Star } from "@/components/star";
 import { TopBar } from "@/components/top-bar";
 import { CATEGORIES, LISTS } from "@/lib/lists";
 import { QUESTIONS } from "@/lib/questions";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <TopBar start={START} areas={AREAS} swaps={SWAP_MENU} pairs={PAIR_MENU} side={MENU_SIDE} subjects={SUBJECTS} questions={QUESTIONS.slice(0, 12).map(({ slug, question, list }) => ({ slug, question, subject: list.category }))} />
         {children}
         <footer className="site-foot">
+          <div className="support"><p><strong>Like TopCount?</strong> Support it with a star. It&apos;s free and helps more people find it.</p><Star className="btn" /></div>
           <nav aria-label="All pages">
             <div>
               <h2><Link href="/" prefetch={false}>Best tools</Link></h2>

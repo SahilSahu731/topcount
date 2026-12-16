@@ -6,6 +6,12 @@ export const SITE_URL = (/^https?:\/\//.test(address) ? address : `https://${add
 
 export const SITE_NAME = "TopCount";
 
+/** Where people can star the project. */
+export const REPO_URL = "https://github.com/SahilSahu731/topcount";
+
+/** Where people can support the project with money. */
+export const COFFEE_URL = "https://buymeacoffee.com/sahil_sahu";
+
 /** The picture for pages that have none of their own. */
 const SHARE = [{ url: "/opengraph-image", width: 1200, height: 630, alt: "TopCount: find the best tool for the job" }];
 

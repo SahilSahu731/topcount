@@ -1,0 +1,28 @@
+name: Suggest a tool
+description: An app or website that should be ranked
+title: "Add: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes: { label: Name and official website, placeholder: "Example, https://example.com" }
+    validations: { required: true }
+  - type: input
+    id: category
+    attributes: { label: Category, placeholder: Note taking }
+    validations: { required: true }
+  - type: dropdown
+    id: price
+    attributes:
+      label: Price
+      options: ["Free", "Free plan", "Paid", "Not sure"]
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "Why should people know about it?" }
+  - type: checkboxes
+    id: link
+    attributes:
+      label: One more thing
+      options:
+        - label: I work for this tool or make money from it

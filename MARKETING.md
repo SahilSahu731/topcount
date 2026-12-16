@@ -16,11 +16,11 @@ People about to pick or replace an app, usually typing something like "ChatGPT a
 
 - [ ] Buy a domain. Check nobody already uses "TopCount" for something similar in your country.
 - [ ] Publish the site and set `SITE_URL`, so shared links and search engines get the right address.
-- [ ] Replace film posters and Netflix art with a licensed source if the site will earn money (see README).
+- [ ] Replace film posters and Netflix art with a licensed source if the site will earn money (see `docs/maintaining.md`).
 - [ ] Add the site to Google Search Console (put its code in `GOOGLE_SITE_VERIFICATION`) and submit `/sitemap.xml`.
 - [ ] Add it to Bing Webmaster Tools too. It can import from Search Console.
 - [ ] Add visitor counting that works without cookies, such as Cloudflare Web Analytics or Plausible.
-- [ ] Create a hosted database for visitor votes and set `VOTES_DATABASE_URL` and `VOTES_DATABASE_TOKEN` (see README).
+- [ ] Create a hosted database for visitor votes and set `VOTES_DATABASE_URL` and `VOTES_DATABASE_TOKEN` (see `docs/maintaining.md`).
 - [ ] Make an email address for corrections and show it on `/how-we-rank`.
 
 ## 2. Pages that should bring people from search

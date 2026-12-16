@@ -8,6 +8,7 @@ import type { Answer } from "@/lib/answers";
 import { Avatar } from "./thumb";
 import { Logo } from "./logo";
 import { Logos, SubjectIcon } from "./menu-bits";
+import { Coffee, Star } from "./star";
 import { useThumb } from "./segments";
 import { SearchButton, SearchWindow, type StartGroup } from "./search-box";
 import type { Entry } from "@/lib/search";
@@ -112,7 +113,7 @@ export function TopBar({ start, areas, swaps, pairs, side, subjects, questions }
           <Link href="/free" prefetch={false} data-on={lit === "free"} data-here={here === "free"} onPointerEnter={() => { setOver("free"); soon(null, CLOSE_AFTER); }} onClick={close}>Free apps</Link>
           {tab("world", "World rankings")}
         </nav>
-        <div className="bar-end"><div className="seek-box" data-away={(home && !pastSearch) || undefined}><SearchButton className="seek">Search</SearchButton></div></div>
+        <div className="bar-end"><Star className="bar-star" /><Coffee className="bar-star bar-coffee" /><div className="seek-box" data-away={(home && !pastSearch) || undefined}><SearchButton className="seek">Search</SearchButton></div></div>
       </div>
       <div className="menus" onPointerEnter={() => clearTimeout(timer.current)} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) close(); }}>
         <div className="menu" id="menu-tools">

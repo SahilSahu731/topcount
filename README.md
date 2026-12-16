@@ -1,68 +1,100 @@
-# TopCount
+<p align="center">
+  <img src="public/icon-192.png" width="72" alt="TopCount logo">
+</p>
+<h1 align="center">TopCount</h1>
+<p align="center">Find your next best app. 290 tools in 31 categories, each scored out of 100 on public numbers.</p>
+<p align="center">
+  <a href="https://github.com/SahilSahu731/topcount/actions/workflows/checks.yml"><img src="https://github.com/SahilSahu731/topcount/actions/workflows/checks.yml/badge.svg" alt="Checks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-black" alt="MIT licence"></a>
+</p>
 
-Live "top N" rankings: pick a list, pick how many (2 to 500), see who leads.
+![TopCount home page](docs/home.webp)
 
-    npm install
-    npm run dev
+Searching for "best app for notes" gives you ten articles with ten different answers, and it's hard to tell which ones were paid for. TopCount gives one answer and shows how it got there.
 
-The marketing plan and its tracker are in `MARKETING.md`.
+## What it does
 
-## Where the data comes from
+- **Find my app:** three questions, one clear answer, with the reasons and up to two backups.
+- **Rankings:** every category in score order, with filters for device and price.
+- **Alternatives and comparisons:** what to use instead of an app, or two apps side by side.
+- **App kits:** ready-made sets for students, YouTubers, freelancers and new laptops.
+- **Next skill or language:** what to learn next, how to start, and which apps help. Visitors can upvote.
+- **World rankings:** 42 lists, such as the richest people, tallest buildings and most played games.
 
-| Source | Lists | Refreshed |
+| | |
+| --- | --- |
+| ![Three questions and one answer](docs/find.webp) | ![A category with its best five](docs/category.webp) |
+| ![How a score is made](docs/score.webp) | ![Two apps compared](docs/compare.webp) |
+| ![The student kit](docs/kit.webp) | ![Choosing a skill to learn](docs/skill.webp) |
+
+![TopCount on a phone](docs/phones.webp)
+
+## How the score works
+
+| Part | Points | Where it comes from |
 | --- | --- | --- |
-| CoinGecko | Cryptocurrencies | 2 minutes |
-| Steam | Games being played now | 5 minutes |
-| ESPN | Premier League table and scorers, Indian Super League table | 10 minutes |
-| US Geological Survey | Earthquakes | 10 minutes |
-| Forbes | Richest people, world and India | 15 minutes |
-| Hugging Face, Wikimedia | AI models, most read articles | 1 hour |
-| Netflix | Weekly Top 10 movies and shows | 6 hours |
-| FIFA, World Bank | National teams, population, economies | 24 hours |
-| Wikipedia tables | Movies, records, cities, states, buildings, social media | 6 to 24 hours |
-| YouTube Data API (optional key) | Exact YouTube counts | 1 hour |
+| Store ratings | 40 | Google Play and the App Store |
+| How many use it | 35 | Android downloads, Tranco website rank, Homebrew installs |
+| Price | 15 | Checked by hand |
+| Devices | 10 | Windows, Mac, Linux, web and phone |
 
-The Forbes, ESPN and FIFA addresses are the ones behind their own websites. They are
-undocumented and can change without notice. Wikipedia figures are only as new as the
-last edit, so those pages show their date when given.
+Apps with few ratings are pulled towards a typical score, so a handful of perfect votes can't win. When a number is missing, the part gets its category's average and the page says so. Votes never change a score, and nobody can pay for a place.
 
-Photos of people and places are freely licensed ones from Wikimedia Commons, each linked to its credit page. Film posters come from Wikipedia, show and film art from Netflix's chart pages, game art from Steam, channel pictures from YouTube and maker pictures from Hugging Face. Those, like app icons and company logos, belong to their owners. Before earning money from the site, move posters to a licensed source such as TMDB.
+The score sums up public numbers. It isn't a hands-on review.
 
-Adding a category of tools means adding it to `lib/tools.ts`, `lib/groups.ts` (its area on the home page and in the menu) and `lib/headings.ts`.
+## Run it on your computer
 
-If a source fails, the site keeps showing the last good data.
+You need [Node.js](https://nodejs.org) 20.9 or newer.
 
-## YouTube key
+```bash
+git clone https://github.com/SahilSahu731/topcount.git
+cd topcount
+npm install
+npm run dev
+```
 
-Copy `.env.example` to `.env.local` and fill in `YOUTUBE_API_KEY`.
+Then open http://localhost:3000. It works without any keys. The first visit to a page can be slow while it collects its numbers.
 
-## Switched-off lists
+### Settings
 
-Lists marked `hidden: true` in `lib/lists.ts` are ready to use. Remove the mark to show one.
+All of these are optional. To use them, copy `.env.example` to `.env.local`.
 
-## Add a list
+| Setting | What it does |
+| --- | --- |
+| `SITE_URL` | The site's public address, for search engines and shared links. Set it before building. |
+| `VOTES_DATABASE_URL`, `VOTES_DATABASE_TOKEN` | Where votes are kept. Empty uses a file on your computer. A hosted site needs a libSQL database, such as Turso. |
+| `YOUTUBE_API_KEY` | Exact YouTube counts. |
+| `GOOGLE_SITE_VERIFICATION` | The code from Google Search Console. |
 
-Add one entry to `lib/lists.ts`. Its page, search result and API route
-(`/api/lists/<slug>`) are created from it.
+### Commands
 
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the site while you work on it |
+| `npm run build` and `npm start` | Builds and runs the real site |
+| `npm run lint` | Checks the code style |
+| `npm run typecheck` | Checks the types |
 
-## Best tools
+## Built with
 
-Tools, prices and platforms are written by hand in `lib/tools.ts`; update `CHECKED` when you compare them with the official pages again.
-`lib/score.ts` holds the score out of 100: store ratings 40, use 35, price 15, devices 10. Ratings come from Google Play and the App Store,
-use from Google Play, Tranco and Homebrew. `/how-we-rank` explains it to visitors and reads the weights from the same file.
+Next.js 16 (App Router), React 19, TypeScript, plain CSS and libSQL.
 
-## Speed and search
+| Folder | What's inside |
+| --- | --- |
+| `app/` | Pages, styles and API routes |
+| `components/` | The parts pages are made of |
+| `lib/` | Tools, scores, search, votes and world lists |
+| `lib/sources/` | One file for each outside data source |
+| `docs/` | Pictures and [notes for running the site](docs/maintaining.md) |
 
-Pages are built once, served from the cache and refreshed in the background (`revalidate` in each page), so set `SITE_URL` before `npm run build`: the canonical addresses are written into the built pages.
-`lib/search.ts` finds what visitors type, including wrong spellings. Short forms and other names ("ps", "vs code") go in its `SAME` list. `lib/entries.ts` lists what can be found, and `/search-index` serves it when someone first opens the search.
-The early design prototypes are in `prototypes/`, outside the website.
+## Help out
 
-## Choosing: helper, kits and votes
+Know a tool that's missing, or a price that's wrong? [Open an issue](https://github.com/SahilSahu731/topcount/issues/new/choose). To change the code, read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
-- `/find`: three questions, one answer. `lib/choose.ts` picks the highest score that fits. `lib/verbs.ts` holds the words for each category.
-- `/kits`: `lib/kits.ts` lists which categories belong in each kit. The score chooses the apps.
-- `/next`: skills and languages to learn, with how to start (our own advice, in `lib/starts.ts`), apps that help, and upvotes. The choices are in `lib/topics.ts`. Votes never touch app scores or world rankings, and no order is shown before a topic has 50 votes.
+If TopCount helped you, a star helps other people find it.
 
-Votes are kept by `lib/votes.ts` in `data/votes.db` while testing. For the real site, set `VOTES_DATABASE_URL` and `VOTES_DATABASE_TOKEN` to a hosted libSQL database such as Turso, because most web hosts wipe files on every update.
-One vote per visitor (a cookie) for each choice, with a limit per network. This slows cheating down but cannot stop it.
+## Licence
+
+The code is under the [MIT licence](LICENSE). App names, logos, film posters, photos and data belong to their owners and aren't covered by it. The app and ranking data comes from the sources listed in [the notes](docs/maintaining.md), each with its own terms.
+
+Made by [Sahil Sahu](https://sahillsahu.com).

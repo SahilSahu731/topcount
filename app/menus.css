@@ -96,3 +96,26 @@
 .pick-list li > .tick-mark { flex: none; margin-left: 14px; stroke-width: 2.6; }
 .pick-list .tool-logo { width: 30px; height: 30px; }
 @media (max-width: 760px) { .pick { flex: 1; min-width: 0; } }
+
+/* Star on GitHub: an icon in the bar, and a line above the footer */
+.bar-star { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-right: 4px; border-radius: 50%; color: var(--strong); transition: background-color 0.2s; }
+.bar-star:hover { background: var(--soft-fill); }
+.bar-star svg { transition: transform 0.4s var(--ease); }
+.bar-star:hover svg { transform: scale(1.1); }
+.bar-star span { display: none; }
+.support { display: flex; align-items: center; justify-content: space-between; gap: 16px 30px; margin-bottom: clamp(36px, 4vw, 56px); padding: 18px 18px 18px 30px; border-radius: 34px; font-size: 17px; background: var(--card); }
+.support p { margin: 0; font-size: inherit; }
+.support strong { margin-right: 6px; font-size: 20px; letter-spacing: -0.03em; color: var(--ink); }
+.support .btn { flex: none; display: flex; align-items: center; gap: 10px; color: #fffaf0; background: #000; }
+.support .btn:hover { background: #333; }
+@media (max-width: 1080px) { .bar-star:not(.bar-coffee) { display: none; } }
+@media (max-width: 760px) { .support { flex-direction: column; align-items: stretch; padding: 22px 18px 18px; border-radius: 28px; text-align: center; } .support strong { display: block; margin: 0 0 4px; } .support .btn { justify-content: center; } }
+@media (max-width: 1360px) and (min-width: 1181px) { .bar-links > * { padding: 0 12px; } }
+@media (max-width: 1340px) and (min-width: 1181px) { .bar-star:not(.bar-coffee) { display: none; } }
+@media (max-width: 1270px) and (min-width: 1181px) { .bar-links > * { padding: 0 8px; } }
+/* Room in the bar for the two icons, so the search button is never squeezed */
+.seek-box { flex: none; }
+.bar-star { margin-right: 0; }
+@media (min-width: 1341px) { .bar-links > * { padding: 0 13px; } }
+@media (min-width: 1181px) { .seek-box:not([data-away]), .seek { width: 150px; } }
+@media (max-width: 360px) { .seek-box:not([data-away]), .seek { width: 44px; } .seek { padding: 0; justify-content: center; } .seek > span { display: none; } }

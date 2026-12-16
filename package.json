@@ -2,11 +2,19 @@
   "name": "topcount",
   "version": "0.1.0",
   "private": true,
+  "description": "Find your next best app: 290 tools scored on public numbers.",
+  "license": "MIT",
+  "author": "Sahil Sahu (https://sahillsahu.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SahilSahu731/topcount.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

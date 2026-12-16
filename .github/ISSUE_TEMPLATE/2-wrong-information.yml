@@ -1,0 +1,17 @@
+name: Wrong information
+description: A price, device, number or name that isn't right
+title: "Fix: "
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes: { label: "Which page?", placeholder: The address of the page }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: "What's wrong, and what should it say?" }
+    validations: { required: true }
+  - type: input
+    id: proof
+    attributes: { label: A link that shows the right answer, description: An official page if possible }
+    validations: { required: true }
